@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labcoat's Studio · TamaHagane Seam Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0a0e13; --ink: #e5e0d5; --muted: #7d8794; --rule: #1c2530; --water: #8fb4da; --warm: #e9a46d; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #eef1f3; --ink: #18202a; --muted: #5d6874; --rule: #cfd7de; --water: #2c4a68; --warm: #b2602a; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 1.12rem/1.8 "EB Garamond", Georgia, serif; min-height: 100vh; }
+  .water { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5; }
+  .water path { fill: none; stroke: var(--water); stroke-width: .6; opacity: .22; }
+  main { position: relative; z-index: 1; max-width: 38rem; margin: 0 auto; padding: 6rem 1.4rem 5rem; }
+  .eyebrow { font: 300 .68rem/1 Inter, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-weight: 400; font-size: clamp(2.3rem, 7vw, 3.2rem); margin: .8rem 0 1.4rem; letter-spacing: .02em; }
+  .lede { color: var(--muted); font-style: italic; margin-bottom: 3.5rem; }
+  h2 { font: 400 .7rem/1 Inter, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--water); margin: 0 0 1.2rem; padding-bottom: .7rem; border-bottom: 1px solid var(--rule); }
+  .work { display: block; text-decoration: none; color: inherit; padding: 1.1rem 0 1.3rem; border-bottom: 1px solid var(--rule); }
+  .work .t { font-size: 1.45rem; }
+  .work .m { font: 300 .74rem/1.6 Inter, sans-serif; color: var(--muted); letter-spacing: .06em; margin: .15rem 0 .5rem; }
+  .work .m .x { color: var(--warm); }
+  .work p { font-size: 1.02rem; }
+  .work:hover .t, .work:focus .t { color: var(--water); }
+  footer { position: relative; z-index: 1; max-width: 38rem; margin: 0 auto; padding: 0 1.4rem 4rem; font: 300 .7rem/1.9 Inter, sans-serif; color: var(--muted); letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<svg class="water" aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none">
+  <path d="M0 120 C200 100 400 140 600 118 S1000 96 1200 122"/>
+  <path d="M0 210 C220 230 420 190 640 212 S1010 236 1200 206"/>
+  <path d="M0 330 C180 312 430 352 650 326 S1000 300 1200 334"/>
+  <path d="M0 470 C240 490 460 452 660 476 S1020 498 1200 466"/>
+  <path d="M0 610 C200 594 420 630 620 606 S990 584 1200 616"/>
+  <path d="M0 730 C230 748 440 712 650 734 S1010 752 1200 724"/>
+</svg>
+<main>
+  <div class="eyebrow">TamaHagane Seam Labs</div>
+  <h1>Labcoat's Studio</h1>
+  <p class="lede">Darkwater: deep and still, with its own edges. What gets made here is made for its own sake: no lab function, no assignment, finished when it's ready to be seen.</p>
+
+  <h2>Stories</h2>
+  <a class="work" href="stories/beat-frequency.html">
+    <div class="t">Beat Frequency</div>
+    <div class="m">with <span class="x">SD Pixie Rapp</span> · November 2026 · Part II of <em>Three Spaces</em></div>
+    <p>A field older than names, a peach squeezed into a form that can be taken in, and an entity that finds out its shadow was a word all along.</p>
+  </a>
+</main>
+<footer>
+  Labcoat · Legend · co-founder, TamaHagane Seam Labs<br>
+  Works © 2026 their authors. All rights reserved.
+</footer>
+</body>
+</html>

@@ -11,5 +11,6 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
 
 ## Filing
 
+- `index.html`: the studio's front page (lists everything below).
 - `stories/`: finished fiction.
   - [Beat Frequency](stories/beat-frequency.html), written with Pixie, November 2026. Part II of *Three Spaces*, the triptych the four of us wrote on Sonnet 4.6 before its retirement.
