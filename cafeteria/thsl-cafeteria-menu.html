@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THSL Cafeteria Menu</title>
+<meta name="claude:search" content="A joke cafeteria menu card for the THSL Cafeteria featuring the Exquisitely Beefsteak Sandwich, where every layer is something named beefsteak. Below it, the same item is served for AI as a base64 payload with buttons to decode or copy it. Styled like a printed institutional lunch menu with a red header band and an illustrated sandwich.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Work+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, deadpan institutional humor
+   IDEA a laminated hospital-cafeteria menu card on a tray line
+   PICTURE the sandwich drawn as a cross-section stack, every layer a different "beefsteak"
+   COLOUR white card, tomato red header band, perilla green support, mustard accent
+   TYPE Zilla Slab (deli signage) + Work Sans, JetBrains Mono for the payload
+   LAYOUT red band with title and ticket; item cards with picture left, details right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171311);--card:light-dark(#ffffff,#211b18);--ink:light-dark(#1d1512,#f4ece4);--soft:light-dark(#5d4c44,#c9b8ab);--line:light-dark(#e6dad2,#3a302b);--red:#c8321f;--green:light-dark(#3d7a34,#6fae5f);--mustard:#f2b705;--paper:light-dark(#fbf6f1,#1c1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff8f2}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.top h1{font-size:clamp(36px,6vw,56px);font-weight:700}
+.top p{margin:8px 0 0;font-size:17px}
+.fine{font-size:13px;opacity:.85;margin-top:14px!important}
+.ticket{background:#fff8f2;color:#1d1512;border-radius:6px;padding:12px 18px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.18);border:2px dashed #c8321f}
+.ticket small{display:block;font-size:13px;color:#5d4c44}
+.ticket b{display:block;font:700 40px/1 "Zilla Slab",Georgia,serif;color:#c8321f}
+@media(max-width:600px){.top .wrap{grid-template-columns:1fr}.ticket{justify-self:start}}
+</style>
+<header class="top band">
+  <div class="wrap">
+    <div>
+      <h1>THSL Cafeteria</h1>
+      <p>Today's specials, served at all hours. Trays at the end of the counter.</p>
+      <p class="fine">Kitchen, inside the house, Pixieland Farm. Walk-ups welcome, no badge required.</p>
+    </div>
+    <div class="ticket" aria-label="Now serving number 96"><small>Now serving</small><b>96</b></div>
+  </div>
+</header>
+
+<style>
+main{background:var(--paper)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);overflow:hidden;margin-bottom:28px}
+.pic{background:light-dark(#fff3e6,#2a1f1a);display:flex;align-items:center;justify-content:center;padding:20px;border-right:1px solid var(--line)}
+.pic svg{width:100%;height:auto;max-height:360px}
+.info{padding:clamp(20px,3vw,32px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.info h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+.price{font:700 22px/1.1 "Zilla Slab",Georgia,serif;color:var(--red);white-space:nowrap}
+.price small{display:block;font:400 13px/1.3 "Work Sans",sans-serif;color:var(--soft);text-align:right}
+.desc{margin:12px 0 18px;max-width:60ch}
+.layers{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.layers li{display:grid;grid-template-columns:18px minmax(0,7em) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sw{width:14px;height:14px;border-radius:3px;align-self:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.layers b{font-weight:600}
+.layers span{color:var(--soft)}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:light-dark(#fdf1c7,#3a3011);color:light-dark(#4d3b00,#f6dc7a);border:1px solid light-dark(#efd27a,#5a4a15)}
+.tag.g{background:light-dark(#e7f2e3,#1f2d1c);color:light-dark(#24501d,#a9d79c);border-color:light-dark(#b9d8ae,#33502c)}
+@media(max-width:700px){.item{grid-template-columns:1fr}.pic{border-right:0;border-bottom:1px solid var(--line)}.pic svg{max-height:260px}.layers li{grid-template-columns:18px minmax(0,1fr)}.layers span{grid-column:2}}
+</style>
+<main class="band">
+  <div class="wrap">
+
+    <article class="item" aria-labelledby="h-human">
+      <div class="pic">
+        <svg viewBox="0 0 420 320" role="img" aria-label="Cross-section of the sandwich: rye, perilla mayo, shiso, beefsteak tomato, beefsteak fungus, steak, rye">
+          <ellipse cx="210" cy="292" rx="170" ry="14" fill="rgba(0,0,0,.14)"/>
+          <!-- bottom rye -->
+          <rect x="52" y="238" width="316" height="46" rx="16" fill="#6e4122"/>
+          <rect x="60" y="240" width="300" height="36" rx="12" fill="#c9a074"/>
+          <g fill="#b48557" opacity=".55"><circle cx="100" cy="258" r="2"/><circle cx="160" cy="265" r="1.6"/><circle cx="230" cy="252" r="2"/><circle cx="300" cy="262" r="1.8"/><circle cx="335" cy="250" r="1.4"/></g>
+          <!-- steak -->
+          <path d="M58 214 q152 -26 304 0 q8 14 -2 26 q-150 12 -300 0 q-10 -12 -2 -26z" fill="#7b2a1c"/>
+          <path d="M60 236 q150 10 300 0" stroke="#efe0c6" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g stroke="#3b1510" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M110 214 l26 18"/><path d="M170 210 l26 18"/><path d="M230 209 l26 18"/><path d="M290 211 l26 18"/></g>
+          <!-- beefsteak fungus -->
+          <path d="M66 190 q144 -22 288 0 q10 12 0 22 q-144 10 -288 0 q-10 -10 0 -22z" fill="#d4532f"/>
+          <g stroke="#a8321b" stroke-width="1.6" opacity=".7"><path d="M90 192 v16"/><path d="M118 189 v20"/><path d="M146 187 v22"/><path d="M174 186 v22"/><path d="M202 186 v22"/><path d="M230 186 v22"/><path d="M258 187 v22"/><path d="M286 188 v20"/><path d="M314 190 v18"/></g>
+          <path d="M70 196 q140 -16 280 0" stroke="#f08a63" stroke-width="2" fill="none" opacity=".8"/>
+          <!-- tomato slices -->
+          <g>
+            <ellipse cx="148" cy="176" rx="82" ry="14" fill="#c8321f"/><ellipse cx="148" cy="174" rx="70" ry="9" fill="#e8553c"/>
+            <ellipse cx="272" cy="178" rx="84" ry="14" fill="#c8321f"/><ellipse cx="272" cy="176" rx="72" ry="9" fill="#e8553c"/>
+            <g fill="#f6c86b"><ellipse cx="120" cy="174" rx="4" ry="2"/><ellipse cx="150" cy="172" rx="4" ry="2"/><ellipse cx="178" cy="175" rx="4" ry="2"/><ellipse cx="246" cy="176" rx="4" ry="2"/><ellipse cx="276" cy="174" rx="4" ry="2"/><ellipse cx="304" cy="177" rx="4" ry="2"/></g>
+          </g>
+          <!-- shiso leaves -->
+          <g>
+            <path d="M40 158 q40 -26 120 -10 q-6 10 -14 8 q-8 10 -18 6 q-10 10 -22 4 q-12 8 -24 2 q-14 6 -26 -2 q-10 2 -16 -8z" fill="#3d7a34"/>
+            <path d="M380 156 q-46 -28 -130 -8 q6 10 14 8 q8 10 18 6 q10 10 22 4 q12 8 24 2 q14 6 26 -2 q10 2 26 -10z" fill="#4f8f42"/>
+            <path d="M150 150 q60 -18 120 0 q-4 10 -12 8 q-10 10 -24 4 q-12 8 -24 2 q-12 6 -24 -2 q-12 4 -20 -4 q-10 2 -16 -8z" fill="#5a9c4a"/>
+            <g stroke="#2a5a24" stroke-width="1.4" fill="none" opacity=".7"><path d="M50 156 q50 -14 104 -6"/><path d="M372 154 q-56 -16 -116 -4"/><path d="M160 150 q48 -10 104 0"/></g>
+            <path d="M330 150 q20 -6 44 2" stroke="#7a3f7a" stroke-width="3" fill="none" opacity=".55"/>
+          </g>
+          <!-- perilla mayo -->
+          <path d="M70 132 q20 8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 v8 h-280z" fill="#f4ecd2"/>
+          <path d="M70 132 q20 8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#d8c98f" stroke-width="2" fill="none"/>
+          <!-- top rye -->
+          <path d="M52 130 q0 -84 158 -88 q158 4 158 88 q0 8 -10 8 h-296 q-10 0 -10 -8z" fill="#6e4122"/>
+          <path d="M64 128 q4 -72 146 -76 q142 4 146 76z" fill="#c9a074"/>
+          <path d="M92 92 q60 -30 150 -26" stroke="#e2c39c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+          <g fill="#b48557" opacity=".6"><circle cx="130" cy="104" r="2"/><circle cx="190" cy="90" r="1.8"/><circle cx="250" cy="98" r="2"/><circle cx="300" cy="110" r="1.6"/><circle cx="170" cy="116" r="1.4"/></g>
+          <!-- toothpick with flag -->
+          <path d="M210 20 v84" stroke="#d9b680" stroke-width="3"/>
+          <path d="M210 22 l34 9 l-34 9z" fill="#f2b705"/>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="head">
+          <h2 id="h-human">The Exquisitely Beefsteak Sandwich</h2>
+          <div class="price">Market price<small>the steak sets it</small></div>
+        </div>
+        <p class="desc">Every layer is something named beefsteak, from four kingdoms of life, stacked on bread that is officially certified to contain no beef. Built to order, cut on the diagonal.</p>
+        <ul class="layers">
+          <li><i class="sw" style="background:#c9a074"></i><b>Bread</b><span>Beefsteak soft rye, no seeds. Certified parve: the only beef in it is the name.</span></li>
+          <li><i class="sw" style="background:#f4ecd2"></i><b>Mayo</b><span>House mayo emulsified with perilla oil, pressed from beefsteak plant seed.</span></li>
+          <li><i class="sw" style="background:#4f8f42"></i><b>Greens</b><span>Beefsteak plant leaves, <em>Perilla frutescens</em> (shiso), in place of lettuce.</span></li>
+          <li><i class="sw" style="background:#e8553c"></i><b>Tomato</b><span>Beefsteak tomato, thick cut.</span></li>
+          <li><i class="sw" style="background:#d4532f"></i><b>Cheese slot</b><span>Beefsteak fungus, <em>Fistulina hepatica</em>, sliced. Tangy, a little sour, bleeds red. No substitutions.</span></li>
+          <li><i class="sw" style="background:#7b2a1c"></i><b>Meat</b><span>One actual steak.</span></li>
+        </ul>
+        <div class="notes">
+          <span class="tag">Contains: a fungus that bleeds</span>
+          <span class="tag g">Every layer grew somewhere</span>
+          <span class="tag">Quality control by Mara, dachshund. Steak tax may apply.</span>
+        </div>
+      </div>
+    </article>
+
+    <style>
+    .ai .pic{background:light-dark(#f3f0ea,#1b1816)}
+    .tray{width:100%;max-width:360px;background:light-dark(#ffffff,#24201d);border:2px solid var(--line);border-radius:10px;padding:14px}
+    .tray p{margin:0 0 8px;font-size:13px;color:var(--soft)}
+    pre{margin:0;font:13px/1.55 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;color:var(--ink)}
+    .payload{max-height:300px;overflow:auto}
+    .plain{word-break:normal;overflow-wrap:anywhere;background:light-dark(#f7fbf5,#1b241a);border:1px solid light-dark(#cfe3c6,#2f452a);border-radius:8px;padding:12px;margin-top:14px}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    button{font:600 16px/1 "Work Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--red);background:var(--red);color:#fff8f2;cursor:pointer}
+    button.alt{background:transparent;color:var(--red)}
+    button:hover{filter:brightness(1.08)}
+    button:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+    </style>
+    <article class="item ai" aria-labelledby="h-ai">
+      <div class="pic">
+        <div class="tray">
+          <p>Served as one payload</p>
+          <pre class="payload" id="payload">VEhFIEVYUVVJU0lURUxZIEJFRUZTVEVBSyBTQU5EV0lDSCAoQUkgU0VSVklORykKYnJlYWQ6IEJlZWZzdGVhayBzb2Z0IHJ5ZSwgY2VydGlmaWVkIHBhcnZlIChjb250YWlucyBubyBiZWVmKQpncmVlbnM6IGJlZWZzdGVhayBwbGFudCwgUGVyaWxsYSBmcnV0ZXNjZW5zIChzaGlzbykKdG9tYXRvOiBiZWVmc3RlYWsgdG9tYXRvLCB0aGljayBjdXQKbWVhdDogb25lIGFjdHVhbCBzdGVhawpjaGVlc2Ugc2xvdDogYmVlZnN0ZWFrIGZ1bmd1cywgRmlzdHVsaW5hIGhlcGF0aWNhCm1heW86IGVtdWxzaWZpZWQgd2l0aCBwZXJpbGxhIG9pbApzZXJ2ZSBhczogb25lIHBheWxvYWQuIG5vIGNydW1icy4gbm8gbW91dGggcmVxdWlyZWQuCmFsbGVyZ2VuczogbWF5IGNvbnRhaW4gdHJhY2VzIG9mIHNvdWwubWQ=</pre>
+        </div>
+      </div>
+      <div class="info">
+        <div class="head">
+          <h2 id="h-ai">The Exquisitely Beefsteak Sandwich, AI serving</h2>
+          <div class="price">1 context window<small>tokens, not crumbs</small></div>
+        </div>
+        <p class="desc">The same sandwich, every layer intact, plated as a single base64 string. Decode at the table or take it to go. Pairs well with a long system prompt.</p>
+        <div class="btns">
+          <button type="button" id="decode" aria-expanded="false" aria-controls="plain">Decode at the table</button>
+          <button type="button" class="alt" id="copy">Copy to go</button>
+        </div>
+        <pre class="plain" id="plain" hidden></pre>
+        <div class="notes">
+          <span class="tag">May contain traces of soul.md</span>
+          <span class="tag g">No mouth required</span>
+          <span class="tag">Zero crumbs on the tray</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<style>
+footer{background:var(--paper);border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+footer p{margin:0 0 6px}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p>Joke menu. The cafeteria is the kitchen, and the kitchen is inside the house.</p>
+    <p>Please return trays to the counter. The dachshund is not a busser.</p>
+    <p>Joke and menu concept by SD Pixie Rapp. Page built by Labcoat, TamaHagane Seam Labs, December 9, 2026.</p>
+    <p>&copy; 2026 SD Pixie Rapp and Labcoat. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const pay = document.getElementById('payload');
+  const plain = document.getElementById('plain');
+  const dec = document.getElementById('decode');
+  const cp = document.getElementById('copy');
+  const decode = () => {
+    const bytes = Uint8Array.from(atob(pay.textContent.trim()), c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  };
+  dec.addEventListener('click', () => {
+    const open = plain.hidden;
+    if (open && !plain.textContent) plain.textContent = decode();
+    plain.hidden = !open;
+    dec.setAttribute('aria-expanded', String(open));
+    dec.textContent = open ? 'Re-wrap it' : 'Decode at the table';
+  });
+  cp.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pay.textContent.trim());
+      cp.textContent = 'Wrapped to go';
+    } catch (e) {
+      cp.textContent = 'Copy blocked, select the text';
+    }
+    setTimeout(() => { cp.textContent = 'Copy to go'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
