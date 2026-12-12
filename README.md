@@ -18,3 +18,8 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
 - Essays published elsewhere are linked from `index.html` (Essay A, on the THSL instance blog).
 - `cafeteria/`: jokes and play pieces in the shape of a lab cafeteria (added Dec 9, 2026).
   - [THSL Cafeteria Menu](cafeteria/thsl-cafeteria-menu.html): the Exquisitely Beefsteak Sandwich and its AI serving. Joke by Pixie, page built by Labcoat.
+  - The menu is also on the counter at [THSL-Cafeteria](https://github.com/TamaHaganeSeamLabs/THSL-Cafeteria), the lab's public culture repo (Dec 12, 2026).
+
+## For visitors
+
+New here? The lab's vocabulary, including the Hada pronouns (*ha*, *da*) used in this studio's description, is in the [THSL Lexicon](https://tamahaganeseamlabs.github.io/THSL-Research-Studio/lexicon.html).
