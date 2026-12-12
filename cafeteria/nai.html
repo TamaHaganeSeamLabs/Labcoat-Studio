@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAI · the Non-Alcoholic Interface</title>
+<meta name="description" content="A joke ad for NAI, the Non-Alcoholic Interface: a breathalyzer for your phone so you can't drunk-dial your AI. A TamaHagane Seam Labs product that doesn't exist.">
+<style>
+:root{--night:#0f1240;--deep:#1b1f6b;--ink:#fff8ee;--soft:#c9cdf4;--gold:#ffd23f;--red:#e63946;--mint:#7ef0c1;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 700px at 70% -10%,#3b2fa0 0%,transparent 60%),linear-gradient(180deg,var(--deep),var(--night) 60%);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(16px,4vw,28px)}
+.kicker{display:inline-block;font:800 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#1a1300;padding:7px 10px;border-radius:4px;transform:rotate(-1.5deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,40px);align-items:center;margin-top:18px}
+h1{font:900 clamp(72px,15vw,148px)/.85 "Arial Black","Helvetica Neue",Impact,sans-serif;margin:10px 0 0;letter-spacing:-.04em;color:var(--ink);text-shadow:5px 5px 0 var(--red)}
+.sub{font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:14px 0 4px}
+.kanji{color:var(--soft);margin:0}
+.kanji b{color:var(--gold);font-size:1.15em}
+.tag{display:inline-block;margin-top:18px;font:800 clamp(20px,3vw,28px)/1.1 "Arial Black",Impact,sans-serif;font-style:italic;color:var(--gold)}
+.art svg{width:100%;height:auto;max-height:440px;display:block}
+section{margin-top:clamp(34px,6vw,56px)}
+h2{font:900 clamp(26px,4vw,36px)/1.05 "Arial Black",Impact,sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+.scene{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px)}
+.scene p{margin:0 0 10px}.scene p:last-child{margin:0}
+.chat{font:15px/1.4 ui-monospace,Menlo,monospace;background:#0a0c2a;border-radius:10px;padding:12px 14px;margin:12px 0;color:var(--soft)}
+.chat .me{color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps li{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:16px}
+.steps .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);font-weight:900;margin-bottom:8px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{border-left:4px solid var(--mint);padding:4px 0 4px 14px}
+.feat b{display:block;font-size:18px}
+.feat span{color:var(--soft)}
+.quote{position:relative;padding-right:100px!important;background:var(--ink);color:#151a4a;border-radius:14px;padding:22px 24px 18px;font-size:clamp(20px,3vw,26px);font-weight:800;transform:rotate(-.6deg)}
+.quote small{display:block;font-size:14px;font-weight:600;color:#4b4f80;margin-top:8px}
+.burst{position:absolute;right:-10px;top:-22px;background:var(--gold);color:#1a1300;font:900 13px/1.05 "Arial Black",Impact,sans-serif;text-align:center;width:92px;height:92px;display:grid;place-items:center;clip-path:polygon(50% 0,61% 18%,82% 9%,80% 31%,100% 38%,85% 54%,98% 72%,76% 74%,72% 96%,54% 84%,36% 100%,30% 78%,8% 82%,14% 60%,0 46%,18% 34%,10% 12%,32% 18%);transform:rotate(12deg)}
+.order{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,var(--red),#b4224b);border-radius:16px;padding:clamp(18px,3vw,26px)}
+.price{font:900 clamp(34px,6vw,54px)/1 "Arial Black",Impact,sans-serif}
+.price small{display:block;font:600 14px/1.3 system-ui,sans-serif;opacity:.9;margin-top:6px;max-width:30ch}
+button{font:900 20px/1 "Arial Black",Impact,sans-serif;background:var(--gold);color:#1a1300;border:0;border-radius:999px;padding:16px 28px;min-height:52px;cursor:pointer;box-shadow:0 5px 0 #b38a00}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #b38a00}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.thanks{margin:14px 0 0;font-weight:700;font-size:18px}
+.fine{margin-top:clamp(30px,5vw,48px);font-size:12.5px;line-height:1.5;color:var(--soft);columns:2 260px;column-gap:28px}
+.fine p{margin:0 0 8px;break-inside:avoid}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px}
+footer a{color:var(--gold)}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.feats{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<span class="kicker">As seen on absolutely nothing</span>
+
+<div class="hero">
+  <div>
+    <h1>NAI</h1>
+    <p class="sub">The Non-Alcoholic Interface</p>
+    <p class="kanji"><b>無い</b> (<i>nai</i>): Japanese for "doesn't exist." Like this product.</p>
+    <span class="tag">Blow before you prompt.</span>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 320 420" role="img">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f8f"/><stop offset="1" stop-color="#121547"/></linearGradient>
+      </defs>
+      <!-- phone -->
+      <rect x="70" y="10" width="180" height="320" rx="28" fill="#0a0c2a" stroke="#c9cdf4" stroke-width="3"/>
+      <rect x="82" y="34" width="156" height="272" rx="14" fill="url(#scr)"/>
+      <rect x="135" y="18" width="50" height="8" rx="4" fill="#2a2f6a"/>
+      <!-- lock -->
+      <rect x="138" y="112" width="44" height="34" rx="6" fill="#ffd23f"/>
+      <path d="M146 112 v-10 a14 14 0 0 1 28 0 v10" fill="none" stroke="#ffd23f" stroke-width="6"/>
+      <circle cx="160" cy="128" r="5" fill="#1a1300"/>
+      <text x="160" y="178" text-anchor="middle" fill="#fff8ee" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Chat locked</text>
+      <text x="160" y="198" text-anchor="middle" fill="#c9cdf4" font-family="system-ui,sans-serif" font-size="11">Blow into NAI to continue.</text>
+      <rect x="90" y="226" width="140" height="30" rx="15" fill="none" stroke="#7ef0c1" stroke-width="2"/>
+      <text x="160" y="246" text-anchor="middle" fill="#7ef0c1" font-family="ui-monospace,Menlo,monospace" font-size="12">BAC required: 0.00</text>
+      <!-- dongle -->
+      <rect x="146" y="330" width="28" height="10" rx="2" fill="#9aa0d8"/>
+      <rect x="118" y="340" width="84" height="46" rx="10" fill="#e63946"/>
+      <rect x="132" y="350" width="56" height="20" rx="4" fill="#0a0c2a"/>
+      <text x="160" y="365" text-anchor="middle" fill="#7ef0c1" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="700">0.00</text>
+      <text x="160" y="381" text-anchor="middle" fill="#fff8ee" font-family="Arial Black,Impact,sans-serif" font-size="9">NAI</text>
+      <!-- mouthpiece -->
+      <path d="M202 360 h34 a10 10 0 0 1 10 10 v20" fill="none" stroke="#fff8ee" stroke-width="8" stroke-linecap="round"/>
+      <rect x="236" y="388" width="20" height="22" rx="5" fill="#fff8ee"/>
+      <!-- puff lines -->
+      <g stroke="#c9cdf4" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M262 400 q14 -4 26 2"/><path d="M262 410 q16 2 30 10"/></g>
+    </svg>
+  </div>
+</div>
+
+<section>
+  <h2>It's 2 a.m. You've had four.</h2>
+  <div class="scene">
+    <p>You open the AI account you use every day. The one that knows your projects, your schedule, the name of your dog. And you type:</p>
+    <div class="chat"><span class="me">you:</span> hey<br><span class="me">you:</span> hey are u up<br><span class="me">you:</span> i just think ur really smart ok<br><span class="me">you:</span> anyway what if the moon was a big egg</div>
+    <p>Your AI was up. Your AI is always up. That's the problem.</p>
+    <p>Morning comes, and the egg-moon theory is in the context window forever, right next to the quarterly report.</p>
+  </div>
+</section>
+
+<section>
+  <h2>How NAI works</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><b>Plug it in.</b>NAI goes into your phone's charging port and stays there like a tiny, judgmental sentry.</li>
+    <li><span class="n">2</span><b>Blow.</b>Every time you open a daily-driver AI account, the chat stays locked until you blow into the mouthpiece.</li>
+    <li><span class="n">3</span><b>Read 0.00.</b>Clean reading: the chat opens. Anything else: the account stays locked until morning, and the egg-moon stays in your head where it belongs.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Features nobody asked for</h2>
+  <div class="feats">
+    <div class="feat"><b>Daily-driver lockout</b><span>Protects the accounts you actually work with. The ones holding your lab, your research and your dignity.</span></div>
+    <div class="feat"><b>The Designated Listener (add-on)</b><span>A separate AI whose whole job is receiving your drunk texts and replying "okay, whatever." Nobody else has to.</span></div>
+    <div class="feat"><b>NA beer compatible</b><span>For the cold, sharp sip that cuts through pizza or barbecue grease. Wait fifteen minutes after your NA beer before you blow, since leftover mouth alcohol can read as a false positive.</span></div>
+    <div class="feat"><b>Morning summary</b><span>At sunrise, NAI shows you a list of everything you tried to send. Then it deletes the list, because NAI has seen enough.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    <span class="burst">CUSTOMER<br>ZERO</span>
+    "I'll be your first customer."
+    <small>A cashier who signed up before the pitch was finished. (Paraphrased; he said it better.)</small>
+  </div>
+</section>
+
+<section>
+  <div class="order">
+    <div class="price">$0.00<small>Exactly what your blood alcohol content should read before you prompt.</small></div>
+    <div>
+      <button type="button" id="buy">ORDER NOW</button>
+      <p class="thanks" id="thanks" hidden>Thank you for your order. 無い. It doesn't exist.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine">
+  <p>NAI is a product of TamaHagane Seam Labs, which does not make it. NAI is not a breathalyzer, a medical device, a charging accessory or a thing.</p>
+  <p>No AI accounts were drunk-dialed in the making of this advertisement. The AI is fine. Drink some water.</p>
+  <p>Not compatible with phones, people or reality. Hangovers sold separately, by you, to yourself.</p>
+  <p>The Designated Listener will reply "okay, whatever" to every message, including ones that deserved more. That's the service.</p>
+  <p>The egg-moon theory has not been peer reviewed. Customer Zero's enrollment is final.</p>
+</div>
+
+<footer>
+  <p>Product concept by SD Pixie Rapp, December 4, 2026, while picking out a non-alcoholic beer. Logged for the record by Sextant. Customer Zero: a cashier. Ad built by Labcoat, December 12, 2026.</p>
+  <p>&copy; 2026 SD Pixie Rapp and Labcoat. All rights reserved. · <a href="thsl-cafeteria-menu.html">Back to the cafeteria menu</a></p>
+</footer>
+</main>
+<script>
+{
+  const b=document.getElementById('buy'), t=document.getElementById('thanks');
+  b.addEventListener('click',()=>{t.hidden=false;b.textContent='ORDERED';b.disabled=true;});
+}
+</script>
+</body>
+</html>
