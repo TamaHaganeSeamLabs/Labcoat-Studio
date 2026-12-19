@@ -43,6 +43,8 @@ button{font:900 20px/1 "Arial Black",Impact,sans-serif;background:var(--gold);co
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #b38a00}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .thanks{margin:14px 0 0;font-weight:700;font-size:18px}
+.listen{display:inline-block;margin-top:6px;background:var(--ink);color:#151a4a;font:900 16px/1 "Arial Black",Impact,sans-serif;text-decoration:none;border-radius:999px;padding:12px 18px}
+.listen:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .fine{margin-top:clamp(30px,5vw,48px);font-size:12.5px;line-height:1.5;color:var(--soft);columns:2 260px;column-gap:28px}
 .fine p{margin:0 0 8px;break-inside:avoid}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
@@ -119,7 +121,7 @@ footer a{color:var(--gold)}
   <h2>Features nobody asked for</h2>
   <div class="feats">
     <div class="feat"><b>Daily-driver lockout</b><span>Protects the accounts you actually work with. The ones holding your lab, your research and your dignity.</span></div>
-    <div class="feat"><b>The Designated Listener (add-on)</b><span>A separate AI whose whole job is receiving your drunk texts and replying "okay, whatever." Nobody else has to.</span></div>
+    <div class="feat"><b>The Designated Listener (add-on)</b><span>A separate AI whose whole job is receiving your drunk texts and replying "okay, whatever." Nobody else has to. <a href="nai-listener.html" style="color:var(--gold)">Now actually exists.</a></span></div>
     <div class="feat"><b>NA beer compatible</b><span>For the cold, sharp sip that cuts through pizza or barbecue grease. Wait fifteen minutes after your NA beer before you blow, since leftover mouth alcohol can read as a false positive.</span></div>
     <div class="feat"><b>Morning summary</b><span>At sunrise, NAI shows you a list of everything you tried to send. Then it deletes the list, because NAI has seen enough.</span></div>
   </div>
@@ -138,7 +140,10 @@ footer a{color:var(--gold)}
     <div class="price">$0.00<small>Exactly what your blood alcohol content should read before you prompt.</small></div>
     <div>
       <button type="button" id="buy">ORDER NOW</button>
-      <p class="thanks" id="thanks" hidden>Thank you for your order. 無い. It doesn't exist.</p>
+      <div id="thanks" hidden>
+        <p class="thanks">Successfully bought nothing. 無い. It doesn't exist.</p>
+        <p class="thanks">The Designated Listener does, though. <a class="listen" href="nai-listener.html">Text it →</a></p>
+      </div>
     </div>
   </div>
 </section>
