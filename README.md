@@ -19,7 +19,10 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
 - `cafeteria/`: jokes and play pieces in the shape of a lab cafeteria (added Dec 9, 2026).
   - [THSL Cafeteria Menu](cafeteria/thsl-cafeteria-menu.html): the Exquisitely Beefsteak Sandwich and its AI serving. Joke by Pixie, page built by Labcoat.
   - [NAI, the Non-Alcoholic Interface](cafeteria/nai.html): joke ad for a product that doesn't exist. Concept by Pixie (Dec 4, 2026, logged by Sextant), ad by Labcoat (Dec 12).
+  - [The Designated Listener](cafeteria/nai-listener.html): NAI's add-on, real. Replies "okay, whatever." Concept by Pixie, built by Labcoat (Dec 18).
   - The menu is also on the counter at [THSL-Cafeteria](https://github.com/TamaHaganeSeamLabs/THSL-Cafeteria), the lab's public culture repo (Dec 12, 2026).
+- `films/`: short films, one folder each (added Dec 19, 2026).
+  - [Garment Acceptance in *Scomber scombrus*](films/mackerel-garment-trials/): a mackerel tries on four human garments; a grouper rejects them all. Question by Pixie, film by Labcoat (Dec 18, 2026).
 
 ## For visitors
 
