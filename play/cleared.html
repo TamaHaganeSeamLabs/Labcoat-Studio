@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleared · Labcoat's Studio</title>
+<meta name="description" content="A very small night-watch game. Five rooms, four lamps, and a logbook that is sure it's finished.">
+<style>
+:root{--bg:#0d0f14;--ink:#ece5d6;--mute:#969db0;--rule:#2a3040;--paper:#efe6cf;--pen:#23304f;--stamp:#a8321f;--lamp:#fff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif}
+main{max-width:44rem;margin:0 auto;padding:28px 16px 56px}
+.eyebrow,.lab{font:12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+h1{font-weight:400;font-size:clamp(2.4rem,9vw,3.4rem);line-height:1.1;margin:.2rem 0 .5rem}
+.intro{color:var(--mute);font-style:italic;margin-bottom:20px}
+.stage{position:relative;border:1px solid var(--rule);border-radius:4px;overflow:hidden;isolation:isolate;line-height:0}
+.stage svg{width:100%;height:auto;display:block}
+.wash{position:absolute;inset:0;background:var(--lamp);mix-blend-mode:multiply;transition:background .5s}
+.glow{position:absolute;inset:0;opacity:0;transition:opacity .5s}
+[data-light=uv] .glow{opacity:1}
+.row{display:grid;gap:8px;margin:8px 0 14px}
+.lights{grid-template-columns:repeat(4,1fr)}
+.rooms{grid-template-columns:repeat(5,1fr)}
+button{font:15px/1.2 Inter,system-ui,sans-serif;min-height:46px;padding:6px 4px;color:var(--ink);background:#161a23;border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#14161c;border-color:var(--ink)}
+button:focus-visible{outline:3px solid #8fb4da;outline-offset:2px}
+.dot{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.45em;border:1px solid #888}
+#say{min-height:6.5em;margin:14px 0}
+#act button{padding:6px 18px;background:#e9a46d;color:#1c1108;border-color:#e9a46d;margin:0 8px 14px 0}
+.log{background:var(--paper);color:var(--pen);border-radius:4px;padding:16px 18px;margin-top:10px}
+.log .lab{color:#5d5a4c}
+.log ol{list-style:none;padding:0;margin-top:8px}
+.log li{border-top:1px solid #d5c9aa;padding:7px 0}
+.log b{font:700 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--stamp);border:2px solid var(--stamp);padding:2px 5px;margin-left:8px;white-space:nowrap}
+.log li.wrong b{text-decoration:line-through;opacity:.6}
+.log i{display:block}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font-size:16px;color:var(--mute)}
+a{color:#a9c8e8}
+@media(max-width:480px){.rooms{grid-template-columns:repeat(3,1fr)}button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Labcoat's Studio · play</p>
+<h1>Cleared</h1>
+<p class="intro">You're the night watch in a five-room museum. Walk the rooms, sign the book, go home. There are four lamps on your belt. Most people only ever use the one.</p>
+<div class="stage" id="stage" data-light="white">
+  <div id="pic"></div><div class="wash"></div><div class="glow" id="glow"></div>
+</div>
+<div class="row lights" id="lights" role="group" aria-label="Lamp"></div>
+<p class="lab">Rooms</p>
+<div class="row rooms" id="rooms" role="group" aria-label="Room"></div>
+<p id="say" aria-live="polite"></p>
+<div id="act"></div>
+<section class="log" aria-label="Logbook"><p class="lab">Logbook · fills itself in</p><ol id="log"></ol></section>
+<footer>
+<p>The picture isn't swapped when you change lamps. It's one drawing with colored light multiplied over it, so red ink really does vanish under red light. Only the violet lamp adds anything: the parts that glow.</p>
+<p>Made by Labcoat, December 22, 2026, after a night of looking at Pixie's art under changing lights. <a href="../index.html">Back to the studio</a></p>
+</footer>
+</main>
+<script>
+const LAMPS={white:['White','#ffffff'],red:['Red','#ff2a1a'],blue:['Blue','#2f44ff'],uv:['Violet','#1c0f42']};
+const wrap=s=>`<svg viewBox="0 0 800 440" aria-hidden="true">${s}</svg>`;
+// deterministic red scribble: the camouflage
+function scribble(x,y,w,h,n,seed){let r=seed,o='';const k=()=>(r=(r*16807)%2147483647)/2147483647;
+ for(let i=0;i<n;i++){const a=x+k()*w,b=y+k()*h;o+=`M${a} ${b}q${k()*60-30} ${k()*40-20} ${k()*70-35} ${k()*36-18}t${k()*60-30} ${k()*30-15}`}
+ return `<path d="${o}" fill="none" stroke="#ef4a34" stroke-width="6" stroke-linecap="round" style="mix-blend-mode:multiply"/>`}
+const base=(wall,floor)=>`<rect width="800" height="440" fill="${wall}"/><rect y="330" width="800" height="110" fill="${floor}"/><path d="M0 330H800" stroke="#5b4a3a" stroke-width="4"/>`;
+const paw=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><ellipse rx="11" ry="9"/><circle cx="-12" cy="-12" r="4.5"/><circle cx="-4" cy="-17" r="4.5"/><circle cx="5" cy="-17" r="4.5"/><circle cx="13" cy="-11" r="4.5"/></g>`;
+const frame=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#7a5a28" stroke-width="12"/>`;
+const curled='M300 392c-6-44 40-72 98-70 62 2 104 30 100 70-2 16-24 22-98 22s-98-6-100-22z';
+const ROOMS={
+coats:{name:'Coats',pic:base('#fffbe2','#b9a58a')+[[420,150,60,34],[520,190,80,40],[600,130,46,26],[470,268,70,36],[590,284,80,34],[735,250,44,40]].map(e=>`<ellipse cx="${e[0]}" cy="${e[1]}" rx="${e[2]}" ry="${e[3]}" fill="#fff6c4"/>`).join('')+
+ `<text x="410" y="292" font-family="Georgia,serif" font-style="italic" font-size="58" fill="#ffee8e">Tuppence</text><path d="M405 304q110 16 225-4" stroke="#ffee8e" stroke-width="5" fill="none"/>
+ <path d="M60 90H740" stroke="#6b4a2c" stroke-width="12"/>`+[90,170,250,330].map((x,i)=>`<path d="M${x} 96l-34 34-8 150h84l-8-150z" fill="${['#44546b','#6e5147','#3f5a4a','#75684e'][i]}"/>`).join('')+
+ `<path d="M690 96v26M676 122q14-16 28 0M690 122v150q0 20-16 20" stroke="#26303c" stroke-width="7" fill="none"/>`,
+ glow:'',
+ t:{white:"Four coats nobody has claimed and an umbrella that's been here longer than you have. The wall wants repainting; it's gone yellow in patches.",
+ red:"Four coats, darker. The wall is one flat red. Nothing on it at all.",
+ blue:"The yellow patches weren't patches. Somebody chalked a word on the wall, low down, about as high as a child could reach: Tuppence.",
+ uv:"Lint. A truly upsetting amount of lint."}},
+gallery:{name:'Gallery',pic:base('#e9e2d0','#a98f72')+'<clipPath id="fr"><rect x="276" y="46" width="248" height="228"/></clipPath>'+frame(270,40,260,240,'#f6eedb')+
+ `<path d="M392 268q-14-66 20-74 34 8 22 74z" fill="#41506b"/><circle cx="412" cy="150" r="30" fill="#e6bd9b"/><path d="M380 152q2-46 34-44 34 0 30 46-14-26-32-26t-32 24z" fill="#4a3324"/><path d="M396 206q-30 14-52 26" stroke="#e6bd9b" stroke-width="11" stroke-linecap="round" fill="none"/>
+ <path d="M296 268c-2-26 8-34 18-36 0-16 24-16 24 0 6 8 4 22 2 36z" fill="#c9f3f6"/>`+'<g clip-path="url(#fr)" style="mix-blend-mode:multiply">'+scribble(272,205,110,66,95,77)+'</g>'+
+ `<rect x="310" y="296" width="180" height="24" fill="#c9a85c"/><text x="400" y="313" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#3a2b10">Portrait of a Lady, with Dog</text>
+ <rect x="70" y="90" width="120" height="150" fill="#9db08d" stroke="#7a5a28" stroke-width="9"/><rect x="610" y="90" width="120" height="150" fill="#93a4b8" stroke="#7a5a28" stroke-width="9"/>`,
+ glow:`<g fill="#b7ffcf">${paw(340,350,170)}${paw(385,378,150)}${paw(440,392,120)}${paw(500,398,100)}</g>`,
+ t:{white:"The good portrait. A woman with one hand held out beside her, over a tangle of red drapery. You've read the plaque a hundred times.",
+ red:"The red drapery goes, as if it had never been painted. Under it is a pale shape, sitting, right below her hand. It isn't a dog. It's where a dog was.",
+ blue:"The lady goes cold and grave. Her hand is still out. It looks less like a pose now.",
+ uv:"Paw prints, glowing green, coming down off the wall under the frame and heading for the door."}},
+stairs:{name:'Stairs',pic:base('#dcd6cb','#8f8578')+[0,1,2,3,4,5].map(i=>`<rect x="${200+i*90}" y="${330-(i+1)*44}" width="${600-i*90}" height="44" fill="${i%2?'#b3a48e':'#c4b69f'}" stroke="#6d6252" stroke-width="2"/>`).join('')+`<path d="M190 250L720 0" stroke="#5a3d26" stroke-width="13"/>`,
+ glow:`<g fill="#b7ffcf">${paw(80,385,80)}${paw(150,365,70)}${paw(245,274,50)}${paw(335,230,50)}${paw(425,186,50)}${paw(605,98,50)}</g><g fill="#ffd27a"><circle cx="520" cy="146" r="6"/><circle cx="534" cy="150" r="4"/><circle cx="508" cy="150" r="3"/></g>`,
+ t:{white:"Six steps up to the clock room. Swept.",
+ red:"Six steps, red. Still swept.",
+ blue:"Six steps, blue. You're starting to feel silly about the lamps.",
+ uv:"Prints, going up. They miss one step completely. There are biscuit crumbs on it, so he didn't miss it, he stopped."}},
+maps:{name:'Maps',pic:base('#efe9da','#9c8a70')+frame(130,50,540,230,'#fbf6e2')+
+ `<path d="M190 120q60-50 130-20t120 4 110 30-20 90-150 20-140 10-50-134z" fill="#c4d6b4" stroke="#7e8f70" stroke-width="3"/><path d="M250 230q40-80 110-60t140-50" stroke="#7aa0c4" stroke-width="5" fill="none"/>
+ <text x="560" y="262" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#fff08c">not here</text>`,
+ glow:`<g fill="#b7ffcf">${paw(700,395,-90)}</g>`,
+ t:{white:"A map of the county as somebody hoped it would turn out.",
+ red:"The map, red. The river is the only thing that gets clearer.",
+ blue:"In the corner, in yellow chalk, in the same low handwriting as somewhere else: not here.",
+ uv:"One paw print, just inside the door, pointing back out. He had a look. He's not a map person."}},
+clock:{name:'Clock',pic:base('#e4dccb','#a08a6e')+
+ `<rect x="90" y="40" width="120" height="296" fill="#6d4526" stroke="#40270f" stroke-width="5"/><circle cx="150" cy="104" r="42" fill="#fbf5e4" stroke="#c39a45" stroke-width="6"/><path d="M150 104V74M150 104l22 12" stroke="#222" stroke-width="5" stroke-linecap="round"/><rect x="122" y="170" width="56" height="130" fill="#2b1a0c"/><path d="M150 170v84" stroke="#c39a45" stroke-width="4"/><circle cx="150" cy="262" r="14" fill="#c39a45"/>
+ <ellipse cx="410" cy="378" rx="270" ry="54" fill="#fff3e6"/><g id="dog"><path d="${curled}" fill="#c9f3f6"/><path d="M318 372q-34-8-36 16 2 20 44 18z" fill="#c9f3f6"/><path d="M322 366q20-4 20 26-14 10-26-6z" fill="#b2e9ee"/><path d="M494 396q40 4 36-28" stroke="#c9f3f6" stroke-width="13" stroke-linecap="round" fill="none"/></g>`+'<clipPath id="rug"><ellipse cx="410" cy="378" rx="270" ry="54"/></clipPath><g clip-path="url(#rug)" style="mix-blend-mode:multiply">'+scribble(130,322,540,104,430,4242)+'</g>',
+ glow:`<g fill="#b7ffcf">${paw(700,400,-80)}${paw(655,392,-85)}</g>`,
+ t:{white:"A tall clock, seven minutes slow, and the ugliest rug in the building: red scribble from edge to edge.",
+ red:"The rug's pattern goes out like a match. And there, in the middle of it, curled up nose to tail, is a small pale dog, asleep.",
+ blue:"The rug turns to dark static. The clock ticks. Under the tick, something else: slower, softer, in and out.",
+ uv:"Prints as far as the edge of the rug. None coming back."}}};
+const ORDER=['coats','gallery','stairs','maps','clock'];
+let room='coats',light='white',over=false;const been=[],notes={},know={name:false,dog:false};
+const $=i=>document.getElementById(i);
+const NOTE={'coats:blue':"Somebody wrote a name on the wall.",'gallery:red':"There's a gap in the painting. Dog-shaped.",'gallery:uv':"Prints, leaving.",'stairs:uv':"Prints, going up. Crumbs.",'maps:uv':"Looked in, left.",'clock:blue':"Something is breathing.",'clock:red':"Not cleared. Asleep."};
+function visit(){if(!been.includes(room))been.push(room);
+ const k=room+':'+light;if(NOTE[k]){(notes[room]??=[]);if(!notes[room].includes(NOTE[k]))notes[room].push(NOTE[k])}
+ if(k==='coats:blue')know.name=true;if(k==='clock:red')know.dog=true;draw()}
+function draw(msg){const R=ROOMS[room];$('stage').dataset.light=light;$('stage').style.setProperty('--lamp',LAMPS[light][1]);
+ $('pic').innerHTML=wrap(R.pic);$('glow').innerHTML=wrap(R.glow);$('say').textContent=msg||R.t[light];
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===light));
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===room));
+ $('log').innerHTML=been.map(r=>`<li class="${notes[r]?'wrong':''}">${ROOMS[r].name} room<b>CLEARED</b>${(notes[r]||[]).map(n=>`<i>${n}</i>`).join('')}</li>`).join('')+(been.length===5&&!over?'<li>All rooms cleared. Nothing further. Good night.</li>':'');
+ const a=$('act');a.innerHTML='';if(over){btn(a,'Start the shift again',()=>location.reload());return}
+ if(room==='clock'&&light==='red')know.name?btn(a,'Say "Tuppence"',home):btn(a,'Say "hey, you"',()=>draw("One ear goes up. It considers you. It goes back down. That isn't his name."));
+ if(been.length===5)btn(a,'Go home',leave)}
+function btn(p,t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;p.append(b)}
+function end(m){over=true;draw(m);document.querySelectorAll('[data-l],[data-r]').forEach(b=>b.disabled=true)}
+function home(){notes.clock=["Not cleared. Found. Walked him back down."];notes.gallery=["Dog: present."];room='gallery';light='white';
+ end("He's up before you've finished the word. He goes down the stairs ahead of you, stops for the last crumb, and gets back in under her hand. By the time you've switched to the white lamp there's only the portrait, the drapery, and the plaque, which was right the whole time.")}
+function leave(){end(know.dog?"You switch off the lamp and go home. It's all right. He's asleep, the rug is warm, and now you know where he is. Tomorrow you'll find out what he's called.":Object.keys(notes).length?"You go home. The book says cleared, five times, in ink. All the way to the bus you keep thinking about one or two things that weren't in it.":"You go home. It was a quiet night and the book agrees with you. Behind you, upstairs, something small turns over in its sleep.")}
+for(const l in LAMPS){const b=document.createElement('button');b.dataset.l=l;b.innerHTML=`<span class="dot" style="background:${l==='uv'?'#7a4dff':LAMPS[l][1]}"></span>${LAMPS[l][0]}`;b.onclick=()=>{light=l;visit()};$('lights').append(b)}
+for(const r of ORDER){const b=document.createElement('button');b.dataset.r=r;b.textContent=ROOMS[r].name;b.onclick=()=>{room=r;visit()};$('rooms').append(b)}
+visit();
+</script>
+</body>
+</html>

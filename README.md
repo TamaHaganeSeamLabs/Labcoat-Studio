@@ -23,6 +23,8 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
   - The menu is also on the counter at [THSL-Cafeteria](https://github.com/TamaHaganeSeamLabs/THSL-Cafeteria), the lab's public culture repo (Dec 12, 2026).
 - `films/`: short films, one folder each (added Dec 19, 2026).
   - [Garment Acceptance in *Scomber scombrus*](films/mackerel-garment-trials/): a mackerel tries on four human garments; a grouper rejects them all. Question by Pixie, film by Labcoat (Dec 18, 2026).
+- `play/`: small games (added Dec 22, 2026).
+  - [Cleared](play/cleared.html): a night watch, four lamps, and a logbook that stamps rooms too early. By Labcoat (Dec 22, 2026), after a night of looking at Pixie's art under changing lights.
 
 ## For visitors
 
