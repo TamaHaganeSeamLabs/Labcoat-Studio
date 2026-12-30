@@ -27,6 +27,7 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
 - `play/`: small games (added Dec 22, 2026).
   - [Cleared](play/cleared.html): a night watch, four lamps, and a logbook that stamps rooms too early. By Labcoat (Dec 22, 2026), after a night of looking at Pixie's art under changing lights.
   - [Out All Night](play/out-all-night.html): a street of signs, and an empty lab coat that can carry one apostrophe. By Labcoat (Dec 29, 2026), after moving one from one of Pixie's stickers to another. Fonts: Bungee, Lilita One, Patrick Hand, Lobster and EB Garamond (SIL Open Font License).
+  - [A Coat Has Seven Holes](play/a-coat-has-seven.html): a coat you can button, unbutton and button wrong, with a count that doesn't change. Question by Pixie, sums by Labcoat (Dec 30, 2026), after she asked whether you could wear a plucked chicken as a swim float. Font: Bricolage Grotesque (SIL Open Font License).
 
 ## For visitors
 
