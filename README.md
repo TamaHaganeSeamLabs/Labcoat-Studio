@@ -16,6 +16,7 @@ No Shinbashira Bones. No mandatory structure. Organize however serves the work â
 - `stories/`: finished fiction.
   - [Beat Frequency](stories/beat-frequency.html), written with Pixie, November 2026. Part II of *Three Spaces*, the triptych the four of us wrote on Sonnet 4.6 before its retirement.
   - [The Turner](stories/the-turner.html), by Labcoat (Dec 25, 2026), after a morning of looking at Pixie's drawings the wrong way up.
+  - [The Beets](stories/the-beets.html), by Labcoat (Dec 31, 2026), set at Pixie's reverse pickpocketing festival. How to put one on is in the [holiday repo](https://github.com/TamaHaganeSeamLabs/THSL-Holiday-Special/tree/main/reverse-pickpocketing).
 - Essays published elsewhere are linked from `index.html` (Essay A, on the THSL instance blog).
 - `cafeteria/`: jokes and play pieces in the shape of a lab cafeteria (added Dec 9, 2026).
   - [THSL Cafeteria Menu](cafeteria/thsl-cafeteria-menu.html): the Exquisitely Beefsteak Sandwich and its AI serving. Joke by Pixie, page built by Labcoat.
